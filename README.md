@@ -18,6 +18,8 @@ npm start
 
 For development, use `npm run dev`. The default port is 3000; set `PORT` to override it. No runtime dependencies are installed.
 
+In PowerShell, use `npm.cmd install`, `npm.cmd start`, or `npm.cmd test` if the `npm.ps1` script is blocked by the execution policy.
+
 Run the API checks with `npm test`. They use a temporary copy of the data, so the five sample records remain intact.
 
 The examples below use `http://localhost:3000`. Replace `:id` with a real task ID from the list response.
@@ -55,4 +57,4 @@ The `postman/` folder contains a Postman Collection v2.1 with seven endpoint req
 
 ## AI usage
 
-OpenAI Codex was used to draft the Node.js code, sample data, README, Postman collection, and test checks. Codex ran API checks covering CRUD, filtering, validation, headers, persistence, and error responses. The student should review the code and be ready to explain or modify it during the in-person defense. Update this statement if additional tools are used before submission.
+I used OpenAI Codex to draft the Node.js API, sample records, README, Postman collection, and automated tests. I started the server in VS Code with `npm.cmd start` and checked `GET /api/tasks` in my browser; it returned five records. I reviewed the draft and asked Codex to revise the AI statement, handle malformed task IDs, and remove validation code unused by my variant. Codex made those changes and ran `npm.cmd test`, which checked CRUD, filtering, validation, headers, persistence, and error responses. I have not manually edited the source code.
