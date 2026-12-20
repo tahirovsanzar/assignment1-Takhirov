@@ -1,12 +1,10 @@
 const { randomUUID } = require('node:crypto');
-const { resource, filterField, student } = require('./config');
+const { resource, base, filterField, student } = require('./config');
 const { readAll, change } = require('./storage');
 const { validate } = require('./validate');
 const { parseBody, sendJson, sendError } = require('./utils');
 
-const base = `/api/${resource}`;
-
-function info(req, res) {
+function info(res) {
   sendJson(res, 200, {
     name: student.name,
     group: student.group,

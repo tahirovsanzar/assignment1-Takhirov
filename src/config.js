@@ -5,12 +5,13 @@ const student = {
 };
 
 const resource = 'tasks';
+const base = `/api/${resource}`;
 const filterField = 'status';
 const fields = {
-  title: { type: 'string', required: true, minLength: 1, maxLength: 100 },
+  title: { type: 'string', required: true, maxLength: 100 },
   description: { type: 'string' },
   status: { type: 'enum', required: true, values: ['todo', 'in-progress', 'done'] },
   dueDate: { type: 'date' },
 };
 
-module.exports = { student, resource, filterField, fields };
+module.exports = { student, resource, base, filterField, fields };
