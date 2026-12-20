@@ -18,6 +18,8 @@ npm start
 
 For development, use `npm run dev`. The default port is 3000; set `PORT` to override it. No runtime dependencies are installed.
 
+Run the API checks with `npm test`. They use a temporary copy of the data, so the five sample records remain intact.
+
 The examples below use `http://localhost:3000`. Replace `:id` with a real task ID from the list response.
 
 ## Endpoints
@@ -53,4 +55,4 @@ The `postman/` folder contains a Postman Collection v2.1 with seven endpoint req
 
 ## AI usage
 
-OpenAI Codex was used to draft the Node.js code, sample data, README, Postman collection, and test checks. I reviewed and tested the result. This statement should be updated if additional tools or changes are used before submission.
+OpenAI Codex was used to draft the Node.js code, sample data, README, Postman collection, and test checks. Codex ran API checks covering CRUD, filtering, validation, headers, persistence, and error responses. The student should review the code and be ready to explain or modify it during the in-person defense. Update this statement if additional tools are used before submission.
