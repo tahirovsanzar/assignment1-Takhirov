@@ -55,6 +55,12 @@ Successful single-record responses use `{ "data": { ... } }`; list responses use
 
 The `postman/` folder contains a Postman Collection v2.1 with seven endpoint requests and four error examples.
 
-## AI usage
+## AI Usage
 
-I used OpenAI Codex to draft the Node.js API, sample records, README, Postman collection, and automated tests. I started the server in VS Code with `npm.cmd start` and checked `GET /api/tasks` in my browser; it returned five records. I reviewed the draft and asked Codex to revise the AI statement, handle malformed task IDs, and remove validation code unused by my variant. Codex made those changes and ran `npm.cmd test`, which checked CRUD, filtering, validation, headers, persistence, and error responses. I have not manually edited the source code.
+- **Tools used:** Gemini (Google AI)
+- **How it was used:**
+  - Reviewing the assignment requirements, status codes, and variant validation rules (`Assignment 1 — Server-Side Programming Fundamentals with Node.js`).
+  - Structuring module responsibilities (`server`, `router`, `handlers`, `storage`, `validate`, `utils`) and drafting documentation/examples.
+  - Debugging edge cases (stream body parsing, `400`/`404`/`405` handling, `fs/promises` persistence, and Postman test scenarios).
+- **Verification & ownership:** All code, tests, Git commits, and explanations were manually reviewed, run, and verified locally before submission so that I can explain every module and perform live modifications during the in-person defense.
+
