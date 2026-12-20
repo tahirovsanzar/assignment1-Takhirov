@@ -59,6 +59,8 @@ async function request(base, method, url, body, expected) {
     result = await request(base, 'POST', '/api/tasks', '{bad', 400);
     assert.equal(result.json.error.message, 'Invalid JSON');
     result = await request(base, 'POST', '/api/tasks', '[]', 400);
+    result = await request(base, 'POST', '/api/tasks', JSON.stringify({ title: 'x'.repeat(1_000_000), status: 'todo' }), 413);
+    assert.equal(result.json.error.message, 'Request body is too large');
     result = await request(base, 'POST', '/api/tasks', JSON.stringify({ status: 'later', dueDate: '2027-02-30' }), 400);
     assert.equal(result.json.error.details.length, 3);
     result = await request(base, 'POST', '/api/tasks', JSON.stringify({ title: 'New task', status: 'todo', id: 'spoofed', createdAt: 'fake', ignored: 1 }), 201);
@@ -75,8 +77,10 @@ async function request(base, method, url, body, expected) {
     result = await request(base, 'OPTIONS', '/api/tasks', undefined, 405);
     assert.equal(result.response.headers.get('allow'), 'GET, POST');
     await request(base, 'GET', '/missing', undefined, 404);
+    await request(base, 'GET', '/api/tasks/%E0%A4%A', undefined, 404);
     result = await request(base, 'DELETE', `/api/tasks/${id}`, undefined, 204);
     assert.equal(result.text, '');
+    assert.equal(result.response.headers.get('content-type'), null);
     await request(base, 'GET', `/api/tasks/${id}`, undefined, 404);
     child.kill();
     await new Promise(resolve => child.once('exit', resolve));
@@ -87,7 +91,7 @@ async function request(base, method, url, body, expected) {
     result = await request(base, 'GET', '/api/tasks', undefined, 200);
     assert.equal(result.json.count, 0);
     assert.equal((await fs.readFile(path.join(temp, 'data', 'tasks.json'), 'utf8')).trim(), '[]');
-    console.log('PASS: info, CRUD, filtering, validation, headers, persistence, missing file, 404/405');
+    console.log('PASS: info, CRUD, filtering, validation, headers, persistence, missing file, malformed URL, 404/405/413');
   } finally {
     if (child && child.exitCode === null) {
       child.kill();

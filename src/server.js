@@ -10,7 +10,7 @@ const server = http.createServer((req, res) => {
   });
   Promise.resolve(route(req, res)).catch(error => {
     if (res.headersSent) return res.end();
-    if (error.status === 400) return sendError(res, 400, error.message);
+    if (error.status === 400 || error.status === 413) return sendError(res, error.status, error.message);
     console.error(error);
     sendError(res, 500, 'Internal server error');
   });

@@ -1,9 +1,13 @@
 function sendJson(res, status, payload, headers = {}) {
+  if (status === 204) {
+    res.writeHead(204, headers);
+    return res.end();
+  }
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     ...headers,
   });
-  res.end(status === 204 ? undefined : JSON.stringify(payload));
+  res.end(JSON.stringify(payload));
 }
 
 function sendError(res, status, message, details, headers = {}) {
@@ -18,7 +22,7 @@ async function parseBody(req) {
     text += chunk;
     if (text.length > 1_000_000) {
       const error = new Error('Request body is too large');
-      error.status = 400;
+      error.status = 413;
       throw error;
     }
   }
